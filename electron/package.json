@@ -1,0 +1,24 @@
+{
+  "name": "dns-guardian",
+  "version": "1.0.0",
+  "description": "DNS Filtering Desktop Application",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev"
+  },
+  "keywords": [
+    "dns",
+    "filtering",
+    "security",
+    "cybersecurity"
+  ],
+  "author": "DNS Guardian Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^41.6.1"
+  },
+  "dependencies": {
+    "axios": "^1.6.2"
+  }
+}

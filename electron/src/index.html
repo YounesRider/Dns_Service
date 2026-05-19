@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DNS Guardian - DNS Filtering System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🛡️</div>
+                <h1>DNS Guardian</h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-section="dashboard">
+                    <span class="nav-icon">📊</span>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="blacklist">
+                    <span class="nav-icon">🚫</span>
+                    <span>Blacklist</span>
+                </button>
+                <button class="nav-item" data-section="whitelist">
+                    <span class="nav-icon">✅</span>
+                    <span>Whitelist</span>
+                </button>
+                <button class="nav-item" data-section="logs">
+                    <span class="nav-icon">📋</span>
+                    <span>Logs</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="status-dot"></span>
+                    <span class="status-text">System Active</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h2 id="page-title">Dashboard</h2>
+                    <p id="page-subtitle">Real-time DNS filtering statistics</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="refresh-btn">
+                        <span>🔄</span> Refresh
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Dashboard Section -->
+            <section class="section active" id="dashboard-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon total">📊</div>
+                        <div class="stat-content">
+                            <h3>Total Queries</h3>
+                            <p class="stat-value" id="total-queries">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon blocked">🚫</div>
+                        <div class="stat-content">
+                            <h3>Blocked</h3>
+                            <p class="stat-value" id="blocked-queries">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon allowed">✅</div>
+                        <div class="stat-content">
+                            <h3>Allowed</h3>
+                            <p class="stat-value" id="allowed-queries">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon blacklist">📝</div>
+                        <div class="stat-content">
+                            <h3>Blacklisted</h3>
+                            <p class="stat-value" id="blacklisted-count">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon whitelist">📋</div>
+                        <div class="stat-content">
+                            <h3>Whitelisted</h3>
+                            <p class="stat-value" id="whitelisted-count">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon rmm">🔒</div>
+                        <div class="stat-content">
+                            <h3>RMM Protection</h3>
+                            <p class="stat-value">Active</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-logs">
+                    <h3>Recent Activity</h3>
+                    <div class="table-container">
+                        <table class="logs-table">
+                            <thead>
+                                <tr>
+                                    <th>Domain</th>
+                                    <th>Time</th>
+                                    <th>Action</th>
+                                    <th>Client IP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-logs-body">
+                                <tr>
+                                    <td colspan="4" class="no-data">Loading logs...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Blacklist Section -->
+            <section class="section" id="blacklist-section">
+                <div class="list-management">
+                    <div class="add-domain-form">
+                        <input 
+                            type="text" 
+                            id="blacklist-input" 
+                            placeholder="Enter domain to blacklist (e.g., malware.com)"
+                            class="domain-input"
+                        >
+                        <button class="btn btn-danger" id="add-blacklist-btn">
+                            <span>➕</span> Add to Blacklist
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="domains-table">
+                            <thead>
+                                <tr>
+                                    <th>Domain</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="blacklist-body">
+                                <tr>
+                                    <td colspan="2" class="no-data">Loading blacklist...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Whitelist Section -->
+            <section class="section" id="whitelist-section">
+                <div class="list-management">
+                    <div class="add-domain-form">
+                        <input 
+                            type="text" 
+                            id="whitelist-input" 
+                            placeholder="Enter domain to whitelist (e.g., google.com)"
+                            class="domain-input"
+                        >
+                        <button class="btn btn-success" id="add-whitelist-btn">
+                            <span>➕</span> Add to Whitelist
+                        </button>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="domains-table">
+                            <thead>
+                                <tr>
+                                    <th>Domain</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="whitelist-body">
+                                <tr>
+                                    <td colspan="2" class="no-data">Loading whitelist...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Logs Section -->
+            <section class="section" id="logs-section">
+                <div class="logs-header">
+                    <h3>DNS Query Logs</h3>
+                    <button class="btn btn-secondary" id="clear-logs-btn">
+                        <span>🗑️</span> Clear Logs
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table class="logs-table">
+                        <thead>
+                            <tr>
+                                <th>Domain</th>
+                                <th>Time</th>
+                                <th>Action</th>
+                                <th>Client IP</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logs-body">
+                            <tr>
+                                <td colspan="4" class="no-data">Loading logs...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
